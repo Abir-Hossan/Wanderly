@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-field: var(--field);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--surface);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--foreground);
+  --color-muted: var(--background);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-tint: var(--secondary-tint);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --radius-md: var(--radius-control);
+  --radius-lg: var(--radius-card);
+  --font-sans: "Plus Jakarta Sans Variable", "Segoe UI", sans-serif;
+  --font-display: "Playfair Display Variable", Georgia, serif;
+  --shadow-card: 0 0.25rem 0.875rem rgb(18 59 80 / 8%);
+  --shadow-panel: 0 0.5rem 1.75rem rgb(18 59 80 / 14%);
+}
+
+:root {
+  color-scheme: light;
+  --primary: #123B50;
+  --secondary: #20B8A6;
+  --accent: #FF8066;
+  --background: #F8FAF8;
+  --surface: #FFFFFF;
+  --foreground: #172B36;
+  --muted-foreground: #4D616D;
+  --border: #E5EAE8;
+  --field: color-mix(in srgb, var(--border) 58%, var(--surface));
+  --secondary-tint: color-mix(in srgb, var(--secondary) 16%, var(--surface));
+  --destructive: #A62D28;
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --duration-state: 120ms;
+  --duration-lift: 220ms;
+  --duration-surface: 280ms;
+}
+
+@utility page-container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 4vw, 3rem);
+}
+
+@layer base {
+  body {
+    @apply min-h-dvh bg-background font-sans text-foreground antialiased;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--surface);
+  }
+}
+
+@keyframes wanderly-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes wanderly-drawer-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.wanderly-calendar {
+  --rdp-accent-color: var(--primary);
+  --rdp-accent-background-color: var(--secondary-tint);
+  --rdp-day-height: clamp(1.9rem, 8vw, 2.5rem);
+  --rdp-day-width: var(--rdp-day-height);
+  --rdp-day_button-height: var(--rdp-day-height);
+  --rdp-day_button-width: var(--rdp-day-width);
+  --rdp-selected-border: 2px solid var(--primary);
+  --rdp-today-color: var(--primary);
+  font-size: 0.8125rem;
+}
