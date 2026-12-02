@@ -20,7 +20,7 @@
   --color-tint: var(--secondary-tint);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
-  --color-input: var(--border);
+  --color-input: var(--control-border);
   --color-ring: var(--primary);
   --radius-md: var(--radius-control);
   --radius-lg: var(--radius-card);
@@ -40,6 +40,7 @@
   --foreground: #172B36;
   --muted-foreground: #4D616D;
   --border: #E5EAE8;
+  --control-border: #7B8A88;
   --field: color-mix(in srgb, var(--border) 58%, var(--surface));
   --secondary-tint: color-mix(in srgb, var(--secondary) 16%, var(--surface));
   --destructive: #A62D28;
@@ -54,7 +55,7 @@
   width: 100%;
   max-width: 80rem;
   margin-inline: auto;
-  padding-inline: clamp(1.5rem, 4vw, 3rem);
+  padding-inline: clamp(1rem, 4vw, 3rem);
 }
 
 @layer base {
@@ -85,10 +86,15 @@
   to { transform: translateX(0); }
 }
 
+@keyframes wanderly-drawer-end-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
 .wanderly-calendar {
   --rdp-accent-color: var(--primary);
   --rdp-accent-background-color: var(--secondary-tint);
-  --rdp-day-height: clamp(1.9rem, 8vw, 2.5rem);
+  --rdp-day-height: 2.75rem;
   --rdp-day-width: var(--rdp-day-height);
   --rdp-day_button-height: var(--rdp-day-height);
   --rdp-day_button-width: var(--rdp-day-width);

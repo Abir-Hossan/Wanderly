@@ -8,6 +8,7 @@ import { DayPicker } from "react-day-picker";
 import { cn } from "@/lib/utils";
 
 import { fieldClassName } from "./input";
+import { Button } from "./button";
 
 const display = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
 
@@ -45,9 +46,9 @@ export function DatePicker({ id, name, value, onChange, labelledBy, min, invalid
           id={id}
           aria-labelledby={`${labelledBy} ${id}-value`}
           aria-invalid={invalid || undefined}
-          className={cn(fieldClassName, "flex min-w-0 items-center gap-2 text-start")}
+          className={cn(fieldClassName, "flex min-w-0 items-center gap-2 text-start text-sm")}
         >
-          <CalendarDays aria-hidden="true" className="size-4 shrink-0 text-primary" />
+          <CalendarDays aria-hidden="true" className="hidden size-4 shrink-0 text-primary sm:block" />
           <span id={`${id}-value`} className="truncate">
             {selected ? display.format(selected) : "Select date"}
           </span>
@@ -56,15 +57,16 @@ export function DatePicker({ id, name, value, onChange, labelledBy, min, invalid
           <Popover.Content
             align="start"
             sideOffset={6}
-            collisionPadding={16}
+            collisionPadding={8}
             aria-labelledby={labelledBy}
-            className="z-50 rounded-lg border border-border bg-popover p-3 shadow-panel"
+            className="z-50 max-h-[var(--radix-popover-content-available-height)] max-w-[calc(100vw_-_1rem)] overflow-auto rounded-lg border border-border bg-popover p-2 shadow-panel"
             onOpenAutoFocus={(event) => event.preventDefault()}
           >
             <DayPicker
               mode="single"
               selected={selected}
               defaultMonth={selected ?? earliest}
+              startMonth={earliest}
               disabled={earliest ? { before: earliest } : undefined}
               onSelect={(day) => {
                 onChange(day ? toDateValue(day) : "");
@@ -74,6 +76,9 @@ export function DatePicker({ id, name, value, onChange, labelledBy, min, invalid
               showOutsideDays
               className="wanderly-calendar"
             />
+            {selected && <Button variant="ghost" size="compact" onClick={() => { onChange(""); setOpen(false); }}>
+              Clear date
+            </Button>}
           </Popover.Content>
         </Popover.Portal>
       </Popover.Root>

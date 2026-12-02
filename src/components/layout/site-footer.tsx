@@ -13,14 +13,14 @@ type FooterProps = {
 };
 
 function FooterItem({ label, href }: FooterLink) {
-  return href ? <Link href={href} className="hover:underline">{label}</Link> : <span>{label}</span>;
+  return href ? <Link href={href} className="inline-flex min-h-11 items-center [overflow-wrap:anywhere] hover:underline lg:min-h-8">{label}</Link> : <span>{label}</span>;
 }
 
 function FooterLinks({ title, links }: Readonly<{ title: string; links: readonly FooterLink[] }>) {
   return (
     <div>
       <h2 className="font-sans text-sm font-semibold">{title}</h2>
-      <ul className="mt-4 grid gap-2 text-sm text-white/85">
+      <ul className="mt-4 grid text-sm text-white/85">
         {links.map((link) => <li key={link.label}><FooterItem {...link} /></li>)}
       </ul>
     </div>
@@ -31,7 +31,7 @@ export function SiteFooter({ quickLinks, popularDestinations, contact, social, l
   return (
     <footer id="contact" className="on-dark scroll-mt-6 bg-primary text-white">
       <div className="page-container py-12 lg:py-16">
-        <div className="grid grid-cols-2 gap-8 lg:grid-cols-[2fr_1fr_1.5fr_1.35fr] lg:gap-12">
+        <div className="grid grid-cols-2 gap-4 sm:gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,1.35fr)] lg:gap-8 xl:gap-12">
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="inline-flex items-center gap-2 font-display text-2xl font-semibold">
               <Compass aria-hidden="true" className="size-5 text-secondary" />

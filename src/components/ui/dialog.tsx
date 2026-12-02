@@ -13,19 +13,21 @@ export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogClose = DialogPrimitive.Close;
 
 type DialogContentProps = ComponentProps<typeof DialogPrimitive.Content> & {
-  drawer?: boolean;
+  drawer?: "start" | "end";
 };
 
-export function DialogContent({ children, className, drawer = false, ...props }: DialogContentProps) {
+export function DialogContent({ children, className, drawer, ...props }: DialogContentProps) {
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay className="fixed inset-0 z-40 bg-foreground/55 motion-safe:animate-[wanderly-fade-in_var(--duration-surface)_ease-out]" />
       <DialogPrimitive.Content
         className={cn(
-          "fixed z-50 overflow-y-auto border border-border bg-surface p-6 pt-8 text-foreground shadow-panel",
+          "fixed z-50 overflow-y-auto overscroll-contain border border-border bg-surface p-4 pt-8 text-foreground shadow-panel sm:p-6 sm:pt-8",
           drawer
-            ? "inset-y-0 left-0 w-[min(22rem,90vw)] motion-safe:animate-[wanderly-drawer-in_var(--duration-surface)_ease-out]"
+            ? "inset-y-0 w-[min(24rem,92vw)]"
             : "left-1/2 top-1/2 max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg motion-safe:animate-[wanderly-fade-in_var(--duration-surface)_ease-out]",
+          drawer === "start" && "left-0 motion-safe:animate-[wanderly-drawer-in_var(--duration-surface)_ease-out]",
+          drawer === "end" && "right-0 motion-safe:animate-[wanderly-drawer-end-in_var(--duration-surface)_ease-out]",
           className,
         )}
         {...props}
