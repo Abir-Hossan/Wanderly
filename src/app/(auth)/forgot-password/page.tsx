@@ -3,6 +3,8 @@ import { AuthCard } from "@/components/auth/auth-card";
 import { AuthForm } from "@/components/auth/auth-form";
 import { recoveryEnabled } from "@/lib/auth/recovery-mail";
 
+export const metadata = { title: "Forgot Password", description: "Request a password reset for your Wanderly account." };
+
 export default function ForgotPasswordPage() {
   const available = recoveryEnabled();
   return <AuthCard title="Forgot Password" description="Enter your account email to request a password reset link.">

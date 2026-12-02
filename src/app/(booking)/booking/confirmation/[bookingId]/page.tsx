@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { readBooking } from "@/features/customer/queries";
 import { requireCustomer } from "@/lib/auth/customer";
 
+export const metadata = { title: "Booking Confirmation", description: "Review the record of your Wanderly booking request." };
+
 export default async function ConfirmationPage({ params }: Readonly<{ params: Promise<{ bookingId: string }> }>) {
   const { bookingId } = await params;
   if (!z.uuid().safeParse(bookingId).success) notFound();

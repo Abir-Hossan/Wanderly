@@ -1,5 +1,8 @@
 import { DetailBlock, PageIntro } from "@/components/shared/page-frame";
 import Link from "next/link";
+import { privateRobots } from "@/config/seo";
+
+export const metadata = { title: "Privacy Policy", description: "Preview of Wanderly's policy on customer information.", robots: privateRobots };
 
 export default function PrivacyPolicyPage() {
   return <>

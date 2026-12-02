@@ -1,6 +1,10 @@
+import { publicPageMetadata } from "@/config/seo";
+
 import { Accordion } from "@/components/ui/accordion";
 import { PageIntro } from "@/components/shared/page-frame";
 import { faq } from "@/config/catalog";
+
+export const metadata = publicPageMetadata("/faq");
 
 export default function FaqPage() {
   return <>

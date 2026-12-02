@@ -11,9 +11,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { getDestination, getPackage, packages, reviews } from "@/config/catalog";
+import { pageMetadata, privateRobots } from "@/config/seo";
 import { parseTripSearch, type HomeSearchParams } from "@/features/home/trip-search";
 
-export default async function PackagePage({ params, searchParams }: Readonly<{ params: Promise<{ slug: string }>; searchParams: Promise<HomeSearchParams> }>) {
+type PackageProps = Readonly<{ params: Promise<{ slug: string }>; searchParams: Promise<HomeSearchParams> }>;
+
+export async function generateMetadata({ params }: Pick<PackageProps, "params">) {
+  const trip = getPackage((await params).slug);
+  return trip ? pageMetadata({ path: `/packages/${trip.id}`, title: trip.title,
+    description: trip.overview, image: trip.image }) : { robots: privateRobots };
+}
+
+export default async function PackagePage({ params, searchParams }: PackageProps) {
   const trip = getPackage((await params).slug);
   if (!trip) notFound();
   const search = parseTripSearch(await searchParams);

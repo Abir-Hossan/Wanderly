@@ -5,6 +5,8 @@ import { AuthForm } from "@/components/auth/auth-form";
 import { customerReturnPath } from "@/lib/auth/return-path";
 import { getCustomerSession } from "@/lib/auth/customer";
 
+export const metadata = { title: "Sign In", description: "Sign in to manage your Wanderly trips, profile, and wishlist." };
+
 export default async function LoginPage({ searchParams }: Readonly<{ searchParams: Promise<{ next?: string; reset?: string }> }>) {
   const query = await searchParams;
   const next = customerReturnPath(typeof query.next === "string" ? query.next : undefined);

@@ -12,6 +12,8 @@ import { canRequestCancellation } from "@/features/booking/quote";
 import { readBooking } from "@/features/customer/queries";
 import { requireCustomer } from "@/lib/auth/customer";
 
+export const metadata = { title: "Booking Details", description: "Review the details and status of a booking request." };
+
 export default async function MyBookingPage({ params }: Readonly<{ params: Promise<{ id: string }> }>) {
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) notFound();

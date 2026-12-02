@@ -1,7 +1,11 @@
+import { publicPageMetadata } from "@/config/seo";
+
 import Link from "next/link";
 import { TravelStandard } from "@/components/home/travel-standard";
 import { DetailBlock, PageIntro } from "@/components/shared/page-frame";
 import { Button } from "@/components/ui/button";
+
+export const metadata = publicPageMetadata("/about");
 
 export default function AboutPage() {
   return <>

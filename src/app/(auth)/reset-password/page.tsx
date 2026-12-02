@@ -3,7 +3,11 @@ import Link from "next/link";
 import { AuthCard } from "@/components/auth/auth-card";
 import { AuthForm } from "@/components/auth/auth-form";
 
-export const metadata: Metadata = { title: "Reset Password", referrer: "no-referrer" };
+export const metadata: Metadata = {
+  title: "Reset Password",
+  description: "Choose a new password for your Wanderly account.",
+  referrer: "no-referrer",
+};
 
 export default async function ResetPasswordPage({ searchParams }: Readonly<{ searchParams: Promise<{ token?: string; error?: string }> }>) {
   const { token, error } = await searchParams;

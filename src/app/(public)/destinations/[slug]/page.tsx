@@ -5,9 +5,22 @@ import { PackageCard } from "@/components/packages/package-card";
 import { MediaGallery } from "@/components/shared/media-gallery";
 import { DetailBlock, PageIntro } from "@/components/shared/page-frame";
 import { Button } from "@/components/ui/button";
-import { getDestination, packages } from "@/config/catalog";
+import { destinations, getDestination, packages } from "@/config/catalog";
+import { pageMetadata, privateRobots } from "@/config/seo";
 
-export default async function DestinationPage({ params }: Readonly<{ params: Promise<{ slug: string }> }>) {
+type DestinationProps = Readonly<{ params: Promise<{ slug: string }> }>;
+
+export function generateStaticParams() {
+  return destinations.map(({ id }) => ({ slug: id }));
+}
+
+export async function generateMetadata({ params }: DestinationProps) {
+  const destination = getDestination((await params).slug);
+  return destination ? pageMetadata({ path: `/destinations/${destination.id}`, title: destination.title,
+    description: destination.description, image: destination.image }) : { robots: privateRobots };
+}
+
+export default async function DestinationPage({ params }: DestinationProps) {
   const destination = getDestination((await params).slug);
   if (!destination) notFound();
   const trips = packages.filter((item) => item.destination === destination.id);

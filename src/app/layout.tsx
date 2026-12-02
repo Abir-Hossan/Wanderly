@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+import { privateRobots } from "@/config/seo";
+import { getSearchOrigin, siteName } from "@/config/site";
+
 import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/plus-jakarta-sans";
-import "react-day-picker/style.css";
 import "./globals.css";
+
+const searchOrigin = getSearchOrigin();
 
 export const metadata: Metadata = {
   title: {
-    default: "Wanderly",
-    template: "%s | Wanderly",
+    default: siteName,
+    template: `%s | ${siteName}`,
   },
   description: "Discover destinations and explore curated travel packages with Wanderly.",
+  ...(searchOrigin ? { metadataBase: new URL(searchOrigin) } : { robots: privateRobots }),
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

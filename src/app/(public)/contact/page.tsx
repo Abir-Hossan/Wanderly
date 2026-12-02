@@ -1,3 +1,5 @@
+import { publicPageMetadata } from "@/config/seo";
+
 import Link from "next/link";
 import { ActionForm } from "@/components/shared/action-form";
 import { DetailBlock, PageIntro } from "@/components/shared/page-frame";
@@ -6,6 +8,8 @@ import { Input } from "@/components/ui/input";
 import { faq } from "@/config/catalog";
 import { footerContact } from "@/config/home-navigation";
 import { submitContact } from "@/features/contact/actions";
+
+export const metadata = publicPageMetadata("/contact");
 
 export default function ContactPage() {
   return <>

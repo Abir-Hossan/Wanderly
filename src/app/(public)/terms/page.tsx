@@ -1,4 +1,7 @@
 import { DetailBlock, PageIntro } from "@/components/shared/page-frame";
+import { privateRobots } from "@/config/seo";
+
+export const metadata = { title: "Terms and Conditions", description: "Preview of Wanderly's booking request and cancellation terms.", robots: privateRobots };
 
 export default function TermsPage() {
   return <>

@@ -7,6 +7,8 @@ import { changeWishlist } from "@/features/customer/actions";
 import { readWishlist } from "@/features/customer/queries";
 import { requireCustomer } from "@/lib/auth/customer";
 
+export const metadata = { title: "My Wishlist", description: "See the journeys saved to your Wanderly wishlist." };
+
 export default async function WishlistPage() {
   const customer = await requireCustomer("/wishlist");
   const items = await readWishlist(customer.id);

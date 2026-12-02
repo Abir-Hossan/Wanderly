@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
-
 import { DestinationCard } from "@/components/destinations/destination-card";
 import { Newsletter } from "@/components/home/newsletter";
 import { CatalogForm, FilterSelect, filterOptions } from "@/components/shared/catalog-form";
 import { EmptyState, PageIntro, Pagination } from "@/components/shared/page-frame";
 import { destinations } from "@/config/catalog";
+import { publicPageMetadata } from "@/config/seo";
 import { matches, paginate, readFilter } from "@/features/catalog/filters";
 import type { HomeSearchParams } from "@/features/home/trip-search";
 
-export const metadata: Metadata = { title: "Destinations" };
+export const metadata = publicPageMetadata("/destinations");
 
 const regions = Array.from(new Set(destinations.map((item) => item.regionFilter)));
 const categories = Array.from(new Set(destinations.map((item) => item.category)));

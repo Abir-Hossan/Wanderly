@@ -1,9 +1,13 @@
+import { publicPageMetadata } from "@/config/seo";
+
 import { BlogCard } from "@/components/home/blog-card";
 import { CatalogForm, FilterSelect, filterOptions } from "@/components/shared/catalog-form";
 import { EmptyState, PageIntro } from "@/components/shared/page-frame";
 import { articles } from "@/config/catalog";
 import { matches, readFilter } from "@/features/catalog/filters";
 import type { HomeSearchParams } from "@/features/home/trip-search";
+
+export const metadata = publicPageMetadata("/blog");
 
 export default async function BlogPage({ searchParams }: Readonly<{ searchParams: Promise<HomeSearchParams> }>) {
   const query = await searchParams;

@@ -3,6 +3,8 @@ import { AuthCard } from "@/components/auth/auth-card";
 import { AuthForm } from "@/components/auth/auth-form";
 import { customerReturnPath } from "@/lib/auth/return-path";
 
+export const metadata = { title: "Create an Account", description: "Create a Wanderly account to save trips and request bookings." };
+
 export default async function RegisterPage({ searchParams }: Readonly<{ searchParams: Promise<{ next?: string }> }>) {
   const { next } = await searchParams;
   const path = customerReturnPath(typeof next === "string" ? next : undefined);

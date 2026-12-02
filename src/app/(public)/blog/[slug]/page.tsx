@@ -2,12 +2,32 @@ import { notFound } from "next/navigation";
 import { BlogCard } from "@/components/home/blog-card";
 import { MediaGallery } from "@/components/shared/media-gallery";
 import { PageIntro } from "@/components/shared/page-frame";
+import { StructuredData } from "@/components/shared/structured-data";
 import { articles, getArticle } from "@/config/catalog";
+import { pageMetadata, privateRobots } from "@/config/seo";
+import { getSearchOrigin } from "@/config/site";
 
-export default async function BlogArticlePage({ params }: Readonly<{ params: Promise<{ slug: string }> }>) {
+type ArticleProps = Readonly<{ params: Promise<{ slug: string }> }>;
+
+export function generateStaticParams() {
+  return articles.map(({ id }) => ({ slug: id }));
+}
+
+export async function generateMetadata({ params }: ArticleProps) {
+  const article = getArticle((await params).slug);
+  return article ? pageMetadata({ path: `/blog/${article.id}`, title: article.title,
+    description: article.synopsis, image: article.image, article: true }) : { robots: privateRobots };
+}
+
+export default async function BlogArticlePage({ params }: ArticleProps) {
   const article = getArticle((await params).slug);
   if (!article) notFound();
+  const origin = getSearchOrigin();
   return <>
+    {origin && <StructuredData data={{
+      "@context": "https://schema.org", "@type": "BlogPosting", headline: article.title, description: article.synopsis,
+      image: new URL(article.image.src, origin).href, mainEntityOfPage: new URL(`/blog/${article.id}`, origin).href,
+    }} />}
     <PageIntro title={article.title} current={article.title} eyebrow={`${article.category} · ${article.readingTime}`}
       ancestors={[{ label: "Journal", href: "/blog" }]} description={article.synopsis} />
     <div className="page-container grid gap-10 pb-16">

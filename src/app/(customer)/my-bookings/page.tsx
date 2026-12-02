@@ -7,6 +7,8 @@ import { money } from "@/features/booking/quote";
 import { readBookings } from "@/features/customer/queries";
 import { requireCustomer } from "@/lib/auth/customer";
 
+export const metadata = { title: "My Bookings", description: "Review your Wanderly booking history." };
+
 export default async function MyBookingsPage() {
   const customer = await requireCustomer("/my-bookings");
   const rows = await readBookings(customer.id);

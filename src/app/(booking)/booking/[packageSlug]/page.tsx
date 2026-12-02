@@ -10,6 +10,8 @@ import { readProfile } from "@/features/customer/queries";
 import { parseTripSearch, type HomeSearchParams } from "@/features/home/trip-search";
 import { requireCustomer } from "@/lib/auth/customer";
 
+export const metadata = { title: "Request a Booking", description: "Check departures and request your Wanderly trip." };
+
 export default async function BookingPage({ params, searchParams }: Readonly<{ params: Promise<{ packageSlug: string }>; searchParams: Promise<HomeSearchParams> }>) {
   const trip = getPackage((await params).packageSlug);
   if (!trip) notFound();

@@ -6,6 +6,8 @@ import { saveProfile } from "@/features/customer/actions";
 import { readProfile } from "@/features/customer/queries";
 import { requireCustomer } from "@/lib/auth/customer";
 
+export const metadata = { title: "Edit Profile", description: "Update the personal details and preferences for your Wanderly account." };
+
 export default async function EditProfilePage() {
   const customer = await requireCustomer("/profile/edit");
   const profile = await readProfile(customer.id);

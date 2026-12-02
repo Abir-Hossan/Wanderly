@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { requireCustomer } from "@/lib/auth/customer";
 import { readProfile } from "@/features/customer/queries";
 
+export const metadata = { title: "My Profile", description: "View your Wanderly profile and account preferences." };
+
 export default async function ProfilePage() {
   const customer = await requireCustomer("/profile");
   const profile = await readProfile(customer.id);

@@ -1,15 +1,14 @@
-import type { Metadata } from "next";
-
 import { PackageCard } from "@/components/packages/package-card";
 import { CatalogForm, FilterSelect, filterOptions } from "@/components/shared/catalog-form";
 import { EmptyState, PageIntro, Pagination } from "@/components/shared/page-frame";
 import { Input } from "@/components/ui/input";
 import { destinations, packages } from "@/config/catalog";
+import { publicPageMetadata } from "@/config/seo";
 import { paginate } from "@/features/catalog/filters";
 import { packageRegions, packageResults } from "@/features/catalog/package-results";
 import { tripSearchParams, type HomeSearchParams } from "@/features/home/trip-search";
 
-export const metadata: Metadata = { title: "Travel Packages" };
+export const metadata = publicPageMetadata("/packages");
 
 export default async function PackagesPage({ searchParams }: Readonly<{ searchParams: Promise<HomeSearchParams> }>) {
   const query = await searchParams;
