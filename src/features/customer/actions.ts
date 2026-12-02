@@ -6,10 +6,11 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import type { FormState } from "@/components/shared/action-form";
-import { getPackage } from "@/config/catalog";
+import { publicSlug, readBookablePackage } from "@/features/catalog/queries.server";
 import { requireCustomer } from "@/lib/auth/customer";
 import { getDatabase } from "@/lib/db";
-import { customerProfile, user, wishlistItem } from "@/lib/db/schema";
+import { customerProfile, user, wishlist, wishlistItem } from "@/lib/db/schema";
+import { allowAction } from "@/lib/server/rate-limit";
 
 const accountDetails = z.object({
   name: z.string().trim().min(2).max(100),
@@ -25,6 +26,7 @@ export async function saveProfile(_state: FormState, form: FormData): Promise<Fo
   const { name, phone, country } = result.data;
   const travelUpdates = form.get("travelUpdates") === "on";
   try {
+    if (!await allowAction("profile:update", customer.id, 15, 600)) return { error: "Too many profile updates. Try again shortly." };
     await getDatabase().transaction(async (tx) => {
       await tx.update(user).set({ name, updatedAt: new Date() }).where(eq(user.id, customer.id));
       await tx.insert(customerProfile).values({ userId: customer.id, phone, country, travelUpdates })
@@ -38,13 +40,20 @@ export async function saveProfile(_state: FormState, form: FormData): Promise<Fo
 }
 
 export async function changeWishlist(slug: string, save: boolean, _state: FormState, _form: FormData): Promise<FormState> {
-  if (!getPackage(slug)) return { error: "This trip is unavailable." };
+  if (!publicSlug.safeParse(slug).success || typeof save !== "boolean") return { error: "This trip is unavailable." };
   const customer = await requireCustomer(save ? `/packages/${slug}` : "/wishlist");
-  const db = getDatabase();
 
   try {
+    if (!await allowAction("wishlist:update", customer.id, 60, 600)) return { error: "Too many wishlist changes. Try again shortly." };
+    const db = getDatabase();
     if (save) {
-      await db.insert(wishlistItem).values({ userId: customer.id, packageSlug: slug }).onConflictDoNothing();
+      if (!await readBookablePackage(slug)) return { error: "This trip is unavailable." };
+      await db.transaction(async (tx) => {
+        await tx.insert(wishlist).values({ userId: customer.id }).onConflictDoNothing({ target: wishlist.userId });
+        const [list] = await tx.select({ id: wishlist.id }).from(wishlist).where(eq(wishlist.userId, customer.id)).limit(1);
+        if (!list) throw new Error("Wishlist owner record unavailable.");
+        await tx.insert(wishlistItem).values({ userId: customer.id, wishlistId: list.id, packageSlug: slug }).onConflictDoNothing();
+      });
     } else {
       await db.delete(wishlistItem).where(and(eq(wishlistItem.userId, customer.id), eq(wishlistItem.packageSlug, slug)));
     }

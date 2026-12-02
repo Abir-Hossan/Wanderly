@@ -12,9 +12,10 @@
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
     "env:check": "node scripts/check-env.mjs",
-    "db:generate": "drizzle-kit generate",
+    "db:generate": "drizzle-kit generate --custom",
     "db:migrate": "drizzle-kit migrate",
     "db:check": "drizzle-kit check",
+    "db:seed": "node scripts/seed.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test"
   },

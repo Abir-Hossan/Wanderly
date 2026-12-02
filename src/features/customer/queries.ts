@@ -1,8 +1,8 @@
 import "server-only";
 
-import { and, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq } from "drizzle-orm";
 import { getDatabase } from "@/lib/db";
-import { booking, customerProfile, wishlistItem } from "@/lib/db/schema";
+import { booking, bookingStatusHistory, bookingTraveler, customerProfile, wishlist, wishlistItem } from "@/lib/db/schema";
 
 export async function readProfile(userId: string) {
   const [profile] = await getDatabase().select().from(customerProfile).where(eq(customerProfile.userId, userId)).limit(1);
@@ -10,7 +10,9 @@ export async function readProfile(userId: string) {
 }
 
 export async function readWishlist(userId: string) {
-  return getDatabase().select().from(wishlistItem).where(eq(wishlistItem.userId, userId)).orderBy(desc(wishlistItem.createdAt));
+  return getDatabase().select({ packageSlug: wishlistItem.packageSlug }).from(wishlistItem)
+    .innerJoin(wishlist, and(eq(wishlistItem.wishlistId, wishlist.id), eq(wishlistItem.userId, wishlist.userId)))
+    .where(eq(wishlist.userId, userId)).orderBy(desc(wishlistItem.createdAt));
 }
 
 export async function isWishlisted(userId: string, slug: string) {
@@ -24,6 +26,17 @@ export async function readBookings(userId: string) {
 }
 
 export async function readBooking(userId: string, id: string) {
-  const [row] = await getDatabase().select().from(booking).where(and(eq(booking.id, id), eq(booking.userId, userId))).limit(1);
-  return row;
+  const db = getDatabase();
+  const [row] = await db.select().from(booking).where(and(eq(booking.id, id), eq(booking.userId, userId))).limit(1);
+  if (!row) return undefined;
+  const [party, history] = await Promise.all([
+    db.select({ position: bookingTraveler.position, name: bookingTraveler.name }).from(bookingTraveler)
+      .where(eq(bookingTraveler.bookingId, row.id)).orderBy(asc(bookingTraveler.position)),
+    db.select({ id: bookingStatusHistory.id, status: bookingStatusHistory.status, createdAt: bookingStatusHistory.createdAt })
+      .from(bookingStatusHistory).where(eq(bookingStatusHistory.bookingId, row.id))
+      .orderBy(asc(bookingStatusHistory.createdAt), asc(bookingStatusHistory.id)),
+  ]);
+  return { ...row, party, history };
 }
+
+export type BookingDetails = NonNullable<Awaited<ReturnType<typeof readBooking>>>;

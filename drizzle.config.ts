@@ -16,6 +16,7 @@ export default defineConfig({
   dialect: "postgresql",
   schema: "./src/lib/db/schema.ts",
   out: "./drizzle",
+  migrations: { table: "wanderly_phase05_migrations", schema: "drizzle" },
   strict: true,
   ...(parsedUrl.success ? { dbCredentials: { url: parsedUrl.data } } : {}),
 });
