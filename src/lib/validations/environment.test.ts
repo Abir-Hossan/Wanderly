@@ -25,4 +25,24 @@ describe("server environment validation", () => {
       }),
     ).toThrow(/^Invalid server environment variables: DATABASE_URL, BETTER_AUTH_SECRET$/);
   });
+
+  it("requires matching HTTPS origins and recovery email configuration on Vercel Production", () => {
+    const production = {
+      ...validEnvironment, VERCEL_ENV: "production", WANDERLY_SITE_URL: "https://travel.example.com",
+    };
+    expect(() => parseServerEnvironment(production)).toThrow(/BETTER_AUTH_URL, RESEND_API_KEY, WANDERLY_EMAIL_FROM$/);
+    expect(() => parseServerEnvironment({
+      ...production, BETTER_AUTH_URL: production.WANDERLY_SITE_URL, RESEND_API_KEY: "test-fixture",
+      WANDERLY_EMAIL_FROM: "Wanderly <recovery@example.com>", WANDERLY_ENABLE_SANDBOX_PAYMENTS: "true",
+    })).toThrow(/WANDERLY_ENABLE_SANDBOX_PAYMENTS$/);
+    expect(() => parseServerEnvironment({
+      ...production, BETTER_AUTH_URL: production.WANDERLY_SITE_URL,
+      RESEND_API_KEY: "test-fixture", WANDERLY_EMAIL_FROM: "Wanderly <recovery@example.com>",
+    })).not.toThrow();
+  });
+
+  it("requires an HTTPS auth origin for Vercel Preview and rejects a partial recovery setup", () => {
+    expect(() => parseServerEnvironment({ ...validEnvironment, VERCEL_ENV: "preview" })).toThrow(/BETTER_AUTH_URL$/);
+    expect(() => parseServerEnvironment({ ...validEnvironment, RESEND_API_KEY: "test-fixture" })).toThrow(/WANDERLY_EMAIL_FROM$/);
+  });
 });

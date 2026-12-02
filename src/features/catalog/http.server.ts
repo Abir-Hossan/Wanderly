@@ -18,7 +18,9 @@ export async function listResponse(request: Request, read: (offset: number, limi
   const { page = 1, limit = 20 } = parsed.data;
   try {
     const rows = await read((page - 1) * limit, limit + 1);
-    return Response.json({ items: rows.slice(0, limit), page, limit, hasMore: rows.length > limit });
+    return Response.json({ items: rows.slice(0, limit), page, limit, hasMore: rows.length > limit }, {
+      headers: { "cache-control": "no-store" },
+    });
   } catch {
     return apiError(503, "Catalog temporarily unavailable.");
   }

@@ -2,6 +2,7 @@ import "server-only";
 
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { getServerEnvironment } from "@/config/env.server";
+import { allowSandboxPayments } from "@/config/site";
 
 export type PaymentOrder = { bookingId: string; amountMinor: number; currency: string };
 type Verification = { eventId: string; amountMinor: number; currency: string };
@@ -14,7 +15,7 @@ export interface PaymentProvider {
 }
 
 export function sandboxPaymentsEnabled() {
-  return process.env.WANDERLY_ENABLE_SANDBOX_PAYMENTS === "true";
+  return allowSandboxPayments();
 }
 
 function signature(order: PaymentOrder, purpose: "reference" | "event") {

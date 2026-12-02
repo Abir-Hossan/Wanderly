@@ -1,4 +1,7 @@
+import nextEnv from "@next/env";
 import { defineConfig, devices } from "@playwright/test";
+
+nextEnv.loadEnvConfig(process.cwd());
 
 const baseURL = "http://localhost:3100";
 

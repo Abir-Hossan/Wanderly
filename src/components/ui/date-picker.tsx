@@ -2,8 +2,9 @@
 
 import * as Popover from "@radix-ui/react-popover";
 import { CalendarDays } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useState } from "react";
-import { DayPicker } from "react-day-picker";
+import "react-day-picker/style.css";
 
 import { cn } from "@/lib/utils";
 
@@ -11,6 +12,9 @@ import { fieldClassName } from "./input";
 import { Button } from "./button";
 
 const display = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
+const DayPicker = dynamic(() => import("react-day-picker").then((module) => module.DayPicker), {
+  loading: () => <p role="status" className="p-4 text-sm text-muted-foreground">Loading calendar…</p>,
+});
 
 function localDate(value: string) {
   const date = new Date(`${value}T12:00:00`);
