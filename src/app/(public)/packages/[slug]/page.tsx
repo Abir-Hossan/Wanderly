@@ -26,8 +26,9 @@ export default async function PackagePage({ params, searchParams }: Readonly<{ p
     <PageIntro title={trip.title} current={trip.title} eyebrow={trip.location}
       ancestors={[{ label: "Packages", href: "/packages" }]} description={`${trip.duration} · ${trip.pace} pace · Sample rating ${trip.rating}`} />
     <div className="page-container grid gap-8 pb-16">
+      <Button asChild className="lg:hidden"><Link href="#package-booking">Check dates and book</Link></Button>
       <MediaGallery main={trip.image} supporting={gallery} />
-      <div className="grid items-start gap-6 lg:grid-cols-[2fr_1fr]">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(16rem,1fr)]">
         <div className="grid gap-5">
           <DetailBlock title="Journey Overview">
             <p>{trip.overview}</p>
@@ -53,7 +54,7 @@ export default async function PackagePage({ params, searchParams }: Readonly<{ p
             {tripReviews.map((review) => <TestimonialCard key={review.name} {...review} />)}
           </DetailBlock>
         </div>
-        <aside className="grid gap-4 rounded-lg border border-border bg-surface p-6 shadow-card">
+        <aside id="package-booking" className="grid min-w-0 scroll-mt-5 gap-4 rounded-lg border border-border bg-surface p-5 shadow-card sm:p-6 lg:sticky lg:top-5">
           <div>
             <p className="text-xs text-muted-foreground">Sample rate per person</p>
             <p className="font-display text-3xl font-bold text-primary">{trip.samplePrice}</p>

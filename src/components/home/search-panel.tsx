@@ -27,8 +27,8 @@ export function SearchPanel({ action, initialSearch, travelerOptions = [1, 2, 3,
 
   return (
     <form action={action} method="get" aria-label="Search trips"
-      className="grid min-h-28 items-end gap-3 rounded-2xl border border-border bg-surface p-5 text-foreground shadow-card sm:grid-cols-2 lg:grid-cols-[minmax(0,2.1fr)_repeat(3,minmax(0,1fr))_auto] lg:gap-4 lg:px-6 lg:py-6">
-      <div className="grid gap-1">
+      className="grid min-h-28 grid-cols-2 items-end gap-3 rounded-2xl border border-border bg-surface p-3.5 text-foreground shadow-card sm:p-5 xl:grid-cols-[minmax(0,2.1fr)_repeat(3,minmax(0,1fr))_auto] xl:gap-4 xl:px-6 xl:py-6">
+      <div className="col-span-2 grid gap-1 xl:col-span-1">
         <label htmlFor={id + "-destination"} className="text-xs font-semibold">Destination</label>
         <div className="relative">
           <MapPin aria-hidden="true" className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-primary" />
@@ -51,7 +51,7 @@ export function SearchPanel({ action, initialSearch, travelerOptions = [1, 2, 3,
           ))}
         </Select>
       </div>
-      <Button type="submit" className="sm:col-span-2 lg:col-span-1 lg:min-w-44">
+      <Button type="submit" className="min-w-0 px-2 xl:min-w-44">
         <Search aria-hidden="true" className="size-4" />
         Search Trips
       </Button>

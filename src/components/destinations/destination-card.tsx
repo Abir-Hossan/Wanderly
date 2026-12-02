@@ -37,7 +37,7 @@ export function DestinationCard({ id, title, region, description, image, sampleP
             {samplePrice}
           </p>
           {href && (
-            <Link href={href} aria-label={`Explore ${title}`} className="inline-flex items-center gap-1 text-sm font-semibold text-primary">
+            <Link href={href} aria-label={`Explore ${title}`} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary">
               Explore <ArrowRight aria-hidden="true" className="size-4 transition-transform motion-safe:group-hover:translate-x-0.75 motion-reduce:transition-none" />
             </Link>
           )}

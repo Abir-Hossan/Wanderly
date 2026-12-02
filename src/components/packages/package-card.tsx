@@ -15,15 +15,16 @@ type PackageCardProps = {
   samplePrice: string;
   rating: string;
   image: WanderlyImage;
+  imageSizes?: string;
   href?: string;
   saveControl?: ReactNode;
 };
 
-export function PackageCard({ title, location, duration, samplePrice, rating, image, href, saveControl }: Readonly<PackageCardProps>) {
+export function PackageCard({ title, location, duration, samplePrice, rating, image, imageSizes = gridImageSizes, href, saveControl }: Readonly<PackageCardProps>) {
   return (
     <Card className="flex flex-col">
       <div className="relative aspect-4/3 overflow-hidden">
-        <AssetImage image={image} sizes={gridImageSizes} className="size-full object-cover" />
+        <AssetImage image={image} sizes={imageSizes} className="size-full object-cover" />
         {saveControl && <div className="absolute end-3 top-3">{saveControl}</div>}
       </div>
       <CardContent className="flex flex-1 flex-col">

@@ -25,7 +25,7 @@ export function BlogCard({ category, readingTime, title, synopsis, image, href }
         <h3 className="mt-2 font-sans text-base font-bold">{title}</h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{synopsis}</p>
         {href && (
-          <Link href={href} aria-label={`Read ${title}`} className="mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-primary">
+          <Link href={href} aria-label={`Read ${title}`} className="mt-2 inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-semibold text-primary">
             Read story <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         )}

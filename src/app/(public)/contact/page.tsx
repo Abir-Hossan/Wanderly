@@ -20,7 +20,7 @@ export default function ContactPage() {
               <label className="grid gap-1 font-semibold">Email address<Input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
             </div>
             <label className="grid gap-1 font-semibold">Subject<Input name="subject" required minLength={3} maxLength={120} /></label>
-            <label className="grid gap-1 font-semibold">Message<textarea name="message" required minLength={10} maxLength={2500} rows={5} className="rounded-md border border-border bg-background p-3" /></label>
+            <label className="grid gap-1 font-semibold">Message<textarea name="message" required minLength={10} maxLength={2500} rows={5} className="w-full min-w-0 rounded-md border border-input bg-background p-3 text-base md:text-sm" /></label>
             <div hidden><label>Website<Input name="website" tabIndex={-1} autoComplete="off" /></label></div>
           </ActionForm>
         </DetailBlock>

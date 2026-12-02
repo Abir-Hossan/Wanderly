@@ -13,7 +13,7 @@ export function HomeHero({ search }: Readonly<{ search: TripSearch }>) {
       <AssetImage image={images.homepage_hero_background} sizes="100vw" decorative preload
         className="absolute inset-0 -z-20 size-full object-cover object-center" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-foreground/95 via-foreground/84 to-primary/55" />
-      <div className="page-container flex flex-col justify-between gap-10 pb-8 pt-16 sm:pt-24 lg:min-h-[47.75rem] lg:pt-42">
+      <div className="page-container flex flex-col justify-between gap-8 pb-7 pt-12 sm:gap-10 sm:pb-8 md:pt-20 xl:min-h-[47.75rem] xl:pt-42">
         <div className="on-dark max-w-2xl">
           <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-white/90">Curated Editorial Travel</p>
           <h1 id="home-title" className="text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
@@ -22,7 +22,7 @@ export function HomeHero({ search }: Readonly<{ search: TripSearch }>) {
           <p className="mt-5 max-w-lg text-sm leading-relaxed text-white/90 sm:text-base">
             Explore extraordinary destinations, unforgettable experiences, and thoughtfully curated journeys.
           </p>
-          <div className="mt-6 flex flex-wrap gap-4">
+          <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
             <Button asChild variant="accent"><Link href="/destinations">Explore Destinations</Link></Button>
             <Button asChild variant="inverse"><Link href="/packages">Discover Packages</Link></Button>
           </div>

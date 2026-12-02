@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,6 +8,7 @@ import { subscribe } from "@/features/newsletter/subscribe";
 import { cn } from "@/lib/utils";
 
 export function Newsletter() {
+  const [email, setEmail] = useState("");
   const [state, action, pending] = useActionState(subscribe, "idle");
   const message = {
     idle: "",
@@ -27,10 +28,10 @@ export function Newsletter() {
         <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
           Receive monthly destination guides, shoulder-season route notes, and newly curated Wanderly journeys.
         </p>
-        <form action={action} aria-label="Newsletter subscription" className="mx-auto mt-6 max-w-md">
+        <form action={action} aria-busy={pending} aria-label="Newsletter subscription" className="mx-auto mt-6 max-w-md">
           <div className="flex flex-col items-stretch gap-2 sm:flex-row">
             <label htmlFor="newsletter-email" className="sr-only">Email address</label>
-            <Input id="newsletter-email" name="email" type="email" autoComplete="email" maxLength={254}
+            <Input id="newsletter-email" name="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" maxLength={254}
               required aria-invalid={state === "invalid" || undefined} aria-describedby="newsletter-status"
               disabled={pending || state === "subscribed"} placeholder="Enter your email address"
               className="min-w-0 flex-1 rounded-full bg-surface px-5" />
