@@ -37,6 +37,8 @@ npm run test:e2e
 
 Playwright starts the production build on port 3100. Route tests cover public navigation, search handoff and anonymous redirects. Verify signed-in booking, account and recovery flows against isolated PostgreSQL and test-only email configuration.
 
+The responsive browser suite checks 1440, 1280, 1024, 768, 430, 390, 375 and 360 pixel viewports. It also exercises the mobile drawers, catalog filters, date selection and form validation. Set `WANDERLY_E2E_DB=1` only when the app points to a disposable, migrated and seeded database. Set `BETTER_AUTH_URL=http://localhost:3100` for that run so authentication accepts the Playwright server origin. The opt-in browser suite creates test accounts, a booking, a contact message and a newsletter subscription.
+
 For the database integration test, run migrations against a dedicated disposable database and set `WANDERLY_TEST_DATABASE_URL` for `npm test`.
 
 [Database schema](DATABASE_SCHEMA.md) · [API documentation](API_DOCUMENTATION.md) · [Authentication](AUTHENTICATION.md) · [Booking flow](BOOKING_FLOW.md)

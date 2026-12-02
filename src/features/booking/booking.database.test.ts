@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { and, asc, eq, inArray } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
@@ -54,6 +55,58 @@ describe.skipIf(!testDb)("PostgreSQL booking transactions", () => {
       });
     } finally {
       await pool?.end();
+    }
+  });
+
+  it("enforces departure capacity, package/date uniqueness and destination foreign keys", async () => {
+    if (!testDb) throw new Error("Test database unavailable.");
+    await expect(testDb.update(schema.packageDeparture).set({ reserved: 4 })
+      .where(eq(schema.packageDeparture.id, departureId)))
+      .rejects.toMatchObject({ cause: { code: "23514", constraint: "package_departures_capacity_check" } });
+    await expect(testDb.insert(schema.packageDeparture).values({ packageId, startsOn: departure, capacity: 3 }))
+      .rejects.toMatchObject({ cause: { code: "23505", constraint: "package_departures_date_uq" } });
+    await expect(testDb.update(schema.travelPackage).set({ destinationId: randomUUID() })
+      .where(eq(schema.travelPackage.id, packageId)))
+      .rejects.toMatchObject({ cause: { code: "23503" } });
+  });
+
+  it("rolls back a capacity update if the enclosing transaction fails", async () => {
+    if (!testDb) throw new Error("Test database unavailable.");
+    const [original] = await testDb.select().from(schema.packageDeparture).where(eq(schema.packageDeparture.id, departureId));
+    if (!original) throw new Error("Test departure unavailable.");
+    const rollback = new Error("Roll back the test reservation.");
+    await expect(testDb.transaction(async (tx) => {
+      await tx.update(schema.packageDeparture).set({ reserved: original.reserved + 1 }).where(eq(schema.packageDeparture.id, departureId));
+      throw rollback;
+    })).rejects.toBe(rollback);
+    const [slot] = await testDb.select().from(schema.packageDeparture).where(eq(schema.packageDeparture.id, departureId));
+    expect(slot?.reserved).toBe(original.reserved);
+  });
+
+  it("seeds a linked catalog and can be rerun without duplicating departures", async () => {
+    if (!pool) throw new Error("Test database unavailable.");
+    const seed = await readFile(new URL("../../../scripts/seed.sql", import.meta.url), "utf8");
+    const client = await pool.connect();
+    try {
+      await client.query("BEGIN");
+      await client.query(seed);
+      await client.query(seed);
+      const { rows } = await client.query<{ region: string; title: string; departureCount: number }>(`
+        SELECT d.region, p.title, COUNT(*)::int AS "departureCount"
+        FROM packages AS p
+        JOIN destinations AS d ON d.id = p.destination_id
+        JOIN package_departures AS pd ON pd.package_id = p.id
+        WHERE p.slug = 'kyoto-naoshima' AND d.slug = 'japan'
+          AND pd.starts_on = (CURRENT_TIMESTAMP AT TIME ZONE 'UTC')::date + 7
+        GROUP BY d.region, p.title
+      `);
+      expect(rows).toEqual([{ region: "Asia", title: "Kyoto & Naoshima Trail", departureCount: 1 }]);
+    } finally {
+      try {
+        await client.query("ROLLBACK");
+      } finally {
+        client.release();
+      }
     }
   });
 
