@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 
 import { BookingRecord } from "@/components/booking/booking-record";
+import { SandboxPayment } from "@/components/booking/sandbox-payment";
 import { CustomerNav } from "@/components/customer/customer-nav";
 import { ActionForm } from "@/components/shared/action-form";
 import { DetailBlock, PageIntro } from "@/components/shared/page-frame";
@@ -23,6 +24,7 @@ export default async function MyBookingPage({ params }: Readonly<{ params: Promi
     <div className="page-container pb-16">
       <CustomerNav current="/my-bookings" />
       <BookingRecord row={row} />
+      <SandboxPayment userId={customer.id} bookingId={row.id} status={row.status} departure={row.departure} />
       <div className="mt-6">
         <DetailBlock title="Cancellation">
           {canRequestCancellation(row.status, row.departure) ? <>

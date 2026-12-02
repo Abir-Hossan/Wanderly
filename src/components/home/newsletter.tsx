@@ -14,6 +14,7 @@ export function Newsletter() {
     invalid: "Enter a valid email address.",
     subscribed: "Subscribed. Thank you for joining the Wanderly newsletter.",
     unavailable: "We could not save your subscription. Please try again later.",
+    limited: "Too many requests. Please try again shortly.",
   }[state];
 
   return (
@@ -42,7 +43,7 @@ export function Newsletter() {
             </Button>
           </div>
           <p id="newsletter-status" role="status" aria-atomic="true"
-            className={cn("text-sm", message && "mt-3", state === "invalid" || state === "unavailable" ? "text-destructive" : "text-primary")}>
+            className={cn("text-sm", message && "mt-3", state === "invalid" || state === "unavailable" || state === "limited" ? "text-destructive" : "text-primary")}>
             {message}
           </p>
         </form>

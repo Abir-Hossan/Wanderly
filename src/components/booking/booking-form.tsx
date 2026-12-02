@@ -10,17 +10,18 @@ import { Select } from "@/components/ui/select";
 import type { TravelPackage } from "@/config/catalog";
 import { money, quoteFor, tripEnd } from "@/features/booking/quote";
 
-export function BookingForm({ trip, defaults, requestKey, earliest, action }: Readonly<{
+export function BookingForm({ trip, defaults, requestKey, departures, action }: Readonly<{
   trip: Pick<TravelPackage, "title" | "duration" | "price" | "fee" | "days" | "image" | "location">;
   defaults: { name: string; email: string; phone: string; departure: string; travelers: number };
   requestKey: string;
-  earliest: string;
+  departures: readonly { startsOn: string; available: number }[];
   action: (state: FormState, form: FormData) => Promise<FormState>;
 }>) {
   const [departure, setDeparture] = useState(defaults.departure);
   const [travelers, setTravelers] = useState(defaults.travelers);
   const [state, submit, pending] = useActionState(action, {});
   const amounts = quoteFor(trip.price, trip.fee, travelers);
+  const selected = departures.find((item) => item.startsOn === departure);
 
   return <form action={submit} className="grid items-start gap-6 lg:grid-cols-[2fr_1fr]">
     <input name="requestKey" type="hidden" value={requestKey} />
@@ -29,7 +30,14 @@ export function BookingForm({ trip, defaults, requestKey, earliest, action }: Re
       <fieldset className="rounded-lg border border-border bg-surface p-5 sm:p-6">
         <legend className="px-2 font-display text-xl font-bold">1. Dates &amp; Travelers</legend>
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="grid gap-1 text-sm font-semibold">Preferred departure<Input name="departure" type="date" required min={earliest} max="2099-12-31" value={departure} onChange={(event) => setDeparture(event.target.value)} /></label>
+          <label className="grid gap-1 text-sm font-semibold">Departure
+            <Select name="departure" required value={departure} onChange={(event) => setDeparture(event.target.value)}>
+              <option value="">Choose a departure</option>
+              {departures.map((item) => <option key={item.startsOn} value={item.startsOn} disabled={item.available < travelers}>
+                {item.startsOn} · {item.available} {item.available === 1 ? "seat" : "seats"} available
+              </option>)}
+            </Select>
+          </label>
           <label className="grid gap-1 text-sm font-semibold">Number of travelers<Select name="travelers" value={String(travelers)} onChange={(event) => setTravelers(Number(event.target.value))}>
             {[1,2,3,4].map((count) => <option key={count} value={count}>{count}</option>)}
           </Select></label>
@@ -42,6 +50,11 @@ export function BookingForm({ trip, defaults, requestKey, earliest, action }: Re
           <label className="grid gap-1 text-sm font-semibold">Full name<Input name="leadName" defaultValue={defaults.name} required minLength={2} maxLength={100} autoComplete="name" /></label>
           <label className="grid gap-1 text-sm font-semibold">Email address<Input name="leadEmail" type="email" defaultValue={defaults.email} required maxLength={254} autoComplete="email" /></label>
           <label className="grid gap-1 text-sm font-semibold">Phone number<Input name="phone" type="tel" defaultValue={defaults.phone} required minLength={7} maxLength={30} autoComplete="tel" /></label>
+          {Array.from({ length: travelers - 1 }, (_, index) => (
+            <label key={index} className="grid gap-1 text-sm font-semibold">Traveler {index + 2} full name
+              <Input name="guestNames" required minLength={2} maxLength={100} />
+            </label>
+          ))}
           <label className="grid gap-1 text-sm font-semibold">Rooming notes (optional)
             <textarea name="notes" maxLength={600} rows={4} className="rounded-md border border-border bg-background p-3" />
           </label>
@@ -63,7 +76,7 @@ export function BookingForm({ trip, defaults, requestKey, earliest, action }: Re
           <div className="flex justify-between border-t border-border pt-3 font-bold text-primary"><dt>Sample Total</dt><dd>{money(amounts.total)}</dd></div>
         </dl>
         <p className="text-xs text-muted-foreground">This submits a booking request. No payment is charged.</p>
-        <Button type="submit" disabled={pending}>{pending ? "Submitting…" : "Confirm Booking Request"}</Button>
+        <Button type="submit" disabled={pending || !selected || selected.available < travelers}>{pending ? "Submitting…" : "Confirm Booking Request"}</Button>
         {state.error && <p role="alert" className="text-sm text-destructive">{state.error}</p>}
       </div>
     </aside>

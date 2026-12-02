@@ -5,6 +5,7 @@ import type { FormState } from "@/components/shared/action-form";
 import { getDatabase } from "@/lib/db";
 import { contactMessage } from "@/lib/db/schema";
 import { emailAddress } from "@/lib/validations/email";
+import { allowPublicSubmission } from "@/lib/server/rate-limit";
 
 const messageSchema = z.object({
   name: z.string().trim().min(2).max(100),
@@ -19,6 +20,7 @@ export async function submitContact(_state: FormState, data: FormData): Promise<
 
   if (!data.get("website")) {
     try {
+      if (!await allowPublicSubmission("contact", submission.data.email)) return { error: "Too many messages. Try again shortly." };
       await getDatabase().insert(contactMessage).values(submission.data);
     } catch {
       return { error: "We could not save your message. Please try again or use the direct contact details." };

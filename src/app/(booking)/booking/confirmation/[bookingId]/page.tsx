@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 
 import { BookingRecord } from "@/components/booking/booking-record";
+import { SandboxPayment } from "@/components/booking/sandbox-payment";
 import { PageIntro } from "@/components/shared/page-frame";
 import { Button } from "@/components/ui/button";
 import { readBooking } from "@/features/customer/queries";
@@ -20,6 +21,7 @@ export default async function ConfirmationPage({ params }: Readonly<{ params: Pr
       description="Your request has been recorded. Check the status below or in My Bookings." />
     <div className="page-container pb-16">
       <BookingRecord row={row} />
+      <SandboxPayment userId={customer.id} bookingId={row.id} status={row.status} departure={row.departure} />
       <div className="mt-6 flex flex-wrap gap-3">
         <Button asChild><Link href={`/my-bookings/${row.id}`}>View booking details</Link></Button>
         <Button asChild variant="outline"><Link href="/packages">Keep exploring</Link></Button>
